@@ -1,0 +1,26 @@
+name: Version Terraform modules
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: tag-terraform-master
+  queue: max
+
+jobs:
+  tag:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Tag the commit
+        uses: artdolya/actions/version/stamp@84e3a9bae6cbe43a887c177541bc598885256540 # 1.1-PR001-02
+        with:
+          push_tag: 'true'
