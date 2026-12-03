@@ -1,7 +1,7 @@
-name: Clean up merged PR artifacts
+name: Clean up merged PR tags
 
 on:
-  pull_request_target:
+  pull_request:
     branches: [master]
     types: [closed]
 
@@ -9,8 +9,27 @@ permissions: {}
 
 jobs:
   cleanup:
-    if: github.event.pull_request.merged == true
+    if: github.event.pull_request.merged && github.event.pull_request.head.repo.id == github.event.repository.id
+    runs-on: ubuntu-latest
     permissions:
       contents: write
-      packages: write
-    uses: artdolya/actions/.github/workflows/cleanup-pr.yml@84e3a9bae6cbe43a887c177541bc598885256540 # 1.1-PR001-02
+    concurrency:
+      group: pr-tags-${{ github.event.pull_request.number }}
+      queue: max
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: artdolya/actions
+          ref: 84e3a9bae6cbe43a887c177541bc598885256540 # 1.1-PR001-02
+          persist-credentials: false
+      - name: Delete this pull request's version tags
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: |
+            const {pullRequestTagPattern} = require('./version/stamp/tag-format')
+            const pattern = pullRequestTagPattern(context.payload.pull_request.number)
+            const tags = await github.paginate(github.rest.repos.listTags, {...context.repo, per_page: 100})
+            for (const {name} of tags.filter(tag => pattern.test(tag.name))) {
+              await github.rest.git.deleteRef({...context.repo, ref: 'tags/' + name})
+              core.info('Deleted ' + name)
+            }
