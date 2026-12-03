@@ -1,0 +1,16 @@
+name: Clean up merged PR artifacts
+
+on:
+  pull_request_target:
+    branches: [master]
+    types: [closed]
+
+permissions: {}
+
+jobs:
+  cleanup:
+    if: github.event.pull_request.merged == true
+    permissions:
+      contents: write
+      packages: write
+    uses: artdolya/actions/.github/workflows/cleanup-pr.yml@84e3a9bae6cbe43a887c177541bc598885256540 # 1.1-PR001-02

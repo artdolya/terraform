@@ -1,0 +1,15 @@
+name: Tag PR commit
+
+on:
+  pull_request_target:
+    branches: [master]
+    types: [opened, synchronize, reopened]
+
+permissions: {}
+
+jobs:
+  tag:
+    permissions:
+      contents: write
+      pull-requests: read
+    uses: artdolya/actions/.github/workflows/tag-pr.yml@84e3a9bae6cbe43a887c177541bc598885256540 # 1.1-PR001-02
