@@ -21,7 +21,7 @@ The namespace must already exist. The module creates the proxied DNS record afte
 
 ## Versions
 
-Pin module sources to a release tag. Each merge into `master` publishes the next `major.minor.patch` version. Pull requests receive temporary tags that are cleaned up after merge. Existing consumers can continue to use the original module paths and the `v1` and `v2` tags.
+Pin module sources to a release tag. Each merge into `master` publishes the next `major.minor.patch` version. Pull requests from branches in this repository receive temporary tags that are cleaned up after merge. Existing consumers can continue to use the original module paths and the `v1` and `v2` tags.
 
 ## Terraform plan action
 
