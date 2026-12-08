@@ -21,6 +21,6 @@ jobs:
           fetch-depth: 0
 
       - name: Tag the commit
-        uses: artdolya/actions/version/stamp@84e3a9bae6cbe43a887c177541bc598885256540 # 1.1-PR001-02
+        uses: artdolya/actions/version/stamp@c6a3ae2ce664fbe52ab7836fda93cfe1fd469758 # 1.1
         with:
           push_tag: 'true'

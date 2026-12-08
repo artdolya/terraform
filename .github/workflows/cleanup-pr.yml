@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: artdolya/actions
-          ref: 84e3a9bae6cbe43a887c177541bc598885256540 # 1.1-PR001-02
+          ref: c6a3ae2ce664fbe52ab7836fda93cfe1fd469758 # 1.1
           persist-credentials: false
       - name: Delete this pull request's version tags
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
