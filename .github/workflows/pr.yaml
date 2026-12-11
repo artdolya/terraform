@@ -14,3 +14,5 @@ jobs:
       contents: write
       pull-requests: read
     uses: artdolya/actions/.github/workflows/tag-pr.yml@809a49f737e5adf2fcdb64c5b964eabbd9af460c # 1.2
+    with:
+      pr_base: next
